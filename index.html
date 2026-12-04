@@ -1,0 +1,4134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Profe Dato | Inteligencia de Negocios</title>
+
+<style>
+:root {
+    --navy: #132D46;
+    --navy-dark: #0D2135;
+    --blue: #006BA6;
+    --blue-light: #EAF3FA;
+    --background: #F4F7FA;
+    --white: #FFFFFF;
+    --text: #24364B;
+    --muted: #68788C;
+    --border: #DEE5ED;
+    --green: #24775B;
+    --green-light: #EAF6EF;
+    --amber: #926316;
+    --amber-light: #FFF5DF;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(19,45,70,.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: var(--background);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .18s;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #82BCE2;
+    outline-offset: 3px;
+}
+
+button:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+h1, h2, h3, h4, p {
+    margin-top: 0;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+/* PANTALLA DE INGRESO */
+
+.login-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at top left, #E1EEF8, transparent 55%),
+        var(--background);
+}
+
+.login-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 510px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 38px;
+    box-shadow: 0 15px 60px rgba(19,45,70,.09);
+}
+
+.login-logo {
+    display: block;
+    width: 220px;
+    max-width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+    margin: 0 auto 30px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.login-heading {
+    text-align: center;
+}
+
+.login-heading h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+    margin: 12px 0 8px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.notice {
+    background: var(--blue-light);
+    padding: 17px;
+    border-radius: 12px;
+    border-left: 3px solid var(--blue);
+    font-size: 13px;
+    margin: 24px 0;
+}
+
+.notice-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--navy);
+}
+
+.draft-notice {
+    background: var(--amber-light);
+    color: var(--amber);
+    padding: 12px 14px;
+    font-size: 12px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.name-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: var(--text);
+    background: #FCFDFE;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.login-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.privacy-text {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin: 12px 0 0;
+}
+
+/* INTERFAZ PRINCIPAL */
+
+.app {
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 282px;
+    flex-shrink: 0;
+    background: var(--navy-dark);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+    overflow-y: auto;
+}
+
+.brand {
+    padding: 5px 6px 22px;
+}
+
+.sidebar-logo {
+    display: block;
+    width: 100%;
+    max-height: 76px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 23px;
+}
+
+.brand h2 {
+    font-size: 24px;
+    letter-spacing: -.7px;
+    margin: 0;
+}
+
+.brand p {
+    color: #AAC0D4;
+    font-size: 12px;
+    margin: 4px 0 0;
+}
+
+.side-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #EDF5FC;
+    border: 1px solid #365168;
+    background: transparent;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.side-button:hover {
+    background: #25445D;
+}
+
+.side-button.new {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.side-card {
+    border: 1px solid #334C63;
+    background: rgba(255,255,255,.035);
+    padding: 17px 14px;
+    border-radius: 13px;
+    margin-top: 22px;
+}
+
+.side-card h3 {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.side-topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.5;
+    width: 100%;
+    border: 0;
+    color: #D0DEEA;
+    padding: 10px 0;
+    background: none;
+    border-bottom: 1px solid #2C4358;
+}
+
+.side-topic:last-child {
+    border-bottom: 0;
+}
+
+.side-topic:hover {
+    color: white;
+}
+
+.side-topic .icon {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    color: #85BDE4;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 25px 6px 0;
+    color: #A0B6CB;
+    font-size: 11px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #75C6A3;
+    border-radius: 50%;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.header-info {
+    min-width: 0;
+}
+
+.header h2 {
+    font-size: 21px;
+    color: var(--navy);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 3px 0 0;
+}
+
+.course-label {
+    background: var(--blue-light);
+    color: var(--blue);
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px;
+    color: var(--navy);
+}
+
+.menu-overlay {
+    display: none;
+}
+
+.session-notice {
+    padding: 8px 24px;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 11px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* CONVERSACIÓN */
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px 26px;
+    scroll-behavior: smooth;
+}
+
+.chat-inner {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chat-date {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 27px;
+    letter-spacing: .5px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 24px;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.message-content {
+    min-width: 0;
+    max-width: 88%;
+}
+
+.message-author {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0 0 5px 2px;
+}
+
+.bubble {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px 16px 16px 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.bubble h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.bubble p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message .bubble {
+    background: var(--navy);
+    color: white;
+    border: 0;
+    border-radius: 16px 3px 16px 16px;
+    padding: 13px 18px;
+    white-space: pre-wrap;
+}
+
+.user-message .message-author {
+    text-align: right;
+}
+
+.user-message .message-content {
+    max-width: 80%;
+}
+
+.example-box {
+    background: #F0F5FA;
+    border-left: 3px solid var(--blue);
+    padding: 14px 16px;
+    border-radius: 0 9px 9px 0;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.example-box strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.source {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 16px;
+    padding-top: 12px;
+}
+
+.source .icon {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+}
+
+.reflect {
+    font-size: 13px !important;
+    color: var(--blue);
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #D3E1EC;
+    background: #F9FBFD;
+    color: var(--navy);
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.action-button:hover:not(:disabled) {
+    background: var(--blue-light);
+    border-color: #9FC4DF;
+}
+
+.action-button .icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* INDICADOR DE ESCRITURA */
+
+.typing {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 24px;
+}
+
+.typing-bubble {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 4px 15px 15px 15px;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7C99B0;
+    animation: pulse 1.1s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: .30s;
+}
+
+.typing-text {
+    margin-left: 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@keyframes pulse {
+    0%, 60%, 100% { opacity: .35; }
+    30% { opacity: 1; }
+}
+
+/* CONTROLES DE ESTUDIO */
+
+.composer {
+    flex-shrink: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 15px 24px 12px;
+}
+
+.composer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.small-label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.chips {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 2px 2px 9px;
+    scrollbar-width: thin;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    background: white;
+    border: 1px solid #D4E1EC;
+    color: var(--navy);
+    border-radius: 22px;
+    padding: 7px 13px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.chip:hover:not(:disabled) {
+    background: var(--blue-light);
+    border-color: var(--blue);
+}
+
+.inline-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 13px 0;
+}
+
+.inline-chips .chip {
+    white-space: normal;
+    text-align: left;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 7px 0 12px;
+}
+
+.tools-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.tool-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F3F7FA;
+    border: 1px solid #E1E9F0;
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.tool-button:hover:not(:disabled) {
+    background: var(--blue-light);
+    border-color: #9FC4DF;
+}
+
+.tool-button .icon {
+    width: 15px;
+    height: 15px;
+}
+
+.input-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    border: 1px solid #CFDCE6;
+    border-radius: 13px;
+    padding: 7px;
+    background: #FCFDFE;
+}
+
+.input-area:focus-within {
+    border-color: var(--blue);
+}
+
+.input-area textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 10px;
+    font-size: 14px;
+    max-height: 110px;
+    outline: none;
+}
+
+.send-button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.send-button:hover:not(:disabled) {
+    background: var(--navy);
+}
+
+.composer-note {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+/* PREGUNTAS Y RETROALIMENTACIÓN */
+
+.quiz-options {
+    display: grid;
+    gap: 8px;
+    margin: 15px 0 5px;
+}
+
+.quiz-option {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background: #FAFCFE;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.quiz-option:hover:not(:disabled) {
+    background: var(--blue-light);
+    border-color: var(--blue);
+}
+
+.option-letter {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    border: 1px solid #CFDBE7;
+    background: white;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+}
+
+.quiz-option.correct {
+    background: var(--green-light);
+    border-color: var(--green);
+}
+
+.quiz-option.incorrect {
+    background: var(--amber-light);
+    border-color: var(--amber);
+}
+
+.feedback {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.feedback.correct {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.feedback.incorrect {
+    background: var(--amber-light);
+    color: var(--amber);
+}
+
+.feedback strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+/* TARJETAS DE RESUMEN E INFOGRAFÍA */
+
+.study-card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 14px;
+    background: white;
+}
+
+.study-card-header {
+    background: var(--navy);
+    color: white;
+    padding: 24px;
+}
+
+.study-card-header .eyebrow {
+    color: #A6D1EC;
+}
+
+.study-card-header h3 {
+    color: white;
+    margin: 8px 0;
+    font-size: 23px;
+}
+
+.study-card-header p {
+    color: #D4E4F2;
+    font-size: 12px;
+    margin: 0;
+}
+
+.study-card-body {
+    padding: 20px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item:first-child {
+    padding-top: 0;
+}
+
+.summary-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.number {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: var(--blue-light);
+    border-radius: 9px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.summary-item h4 {
+    font-size: 14px;
+    margin: 0 0 5px;
+    color: var(--navy);
+}
+
+.summary-item p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.route-item {
+    position: relative;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 15px;
+    border: 1px solid #D9E6EF;
+    border-radius: 12px;
+    background: #F6F9FC;
+}
+
+.route-item h4 {
+    color: var(--navy);
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.route-item p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.route-icon {
+    background: var(--blue-light);
+    color: var(--blue);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    flex-shrink: 0;
+}
+
+.route-icon .icon {
+    width: 25px;
+    height: 25px;
+}
+
+.route-arrow {
+    display: flex;
+    justify-content: center;
+    color: var(--blue);
+    padding: 5px;
+}
+
+.quality-box {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    border: 1px solid #B9D2E3;
+    background: var(--blue-light);
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.quality-box h4 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.quality-box p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.card-footer {
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    background: #F9FBFD;
+}
+
+.card-footer p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.closing-card {
+    border: 1px solid var(--border);
+    background: #F6FAFD;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+}
+
+.closing-card h4 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.review-list {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+.review-list li {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    font-size: 13px;
+    padding: 7px 0;
+}
+
+.review-list .icon {
+    color: var(--green);
+    width: 17px;
+    height: 17px;
+}
+
+.print-area {
+    display: none;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(290px, 85vw);
+        z-index: 30;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .menu-overlay.visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(13,33,53,.45);
+        z-index: 25;
+    }
+
+    .menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header {
+        justify-content: flex-start;
+        padding: 13px 15px;
+    }
+
+    .header h2 {
+        font-size: 18px;
+    }
+
+    .course-label {
+        display: none;
+    }
+
+    .chat {
+        padding: 22px 13px;
+    }
+
+    .message {
+        gap: 8px;
+    }
+
+    .avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 10px;
+        border-radius: 9px;
+    }
+
+    .message-content {
+        max-width: calc(100% - 38px);
+    }
+
+    .bubble {
+        padding: 15px;
+    }
+
+    .composer {
+        padding: 10px 12px;
+    }
+
+    .tools {
+        gap: 5px;
+    }
+
+    .tool-button {
+        padding: 6px 8px;
+    }
+
+    .login-card {
+        padding: 26px;
+    }
+
+    .session-notice {
+        font-size: 10px;
+        padding: 6px 12px;
+    }
+
+    .study-card-body {
+        padding: 13px;
+    }
+
+    .study-card-header {
+        padding: 18px;
+    }
+
+    .study-card-header h3 {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* IMPRESIÓN Y GUARDADO COMO PDF */
+
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
+@media print {
+    body {
+        background: white !important;
+        color: #222;
+        font-size: 11pt;
+        overflow: visible !important;
+    }
+
+    .login-screen,
+    .sidebar,
+    .composer,
+    .menu-button,
+    .menu-overlay,
+    .session-notice,
+    .actions,
+    .inline-chips,
+    .print-button,
+    .typing,
+    .retry-button,
+    .no-print {
+        display: none !important;
+    }
+
+    .app, .main, .chat {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0;
+    }
+
+    .header {
+        padding: 0 0 15px;
+        margin-bottom: 18px;
+    }
+
+    .chat-inner {
+        max-width: none;
+    }
+
+    .message {
+        margin-bottom: 14px;
+        break-inside: avoid;
+    }
+
+    .message-content {
+        max-width: 100%;
+    }
+
+    .bubble {
+        box-shadow: none;
+    }
+
+    .user-message .bubble {
+        background: #EFF3F6 !important;
+        color: #222 !important;
+        border: 1px solid #DDD;
+    }
+
+    .study-card,
+    .summary-item,
+    .route-item {
+        break-inside: avoid;
+    }
+
+    .study-card-header,
+    .avatar,
+    .route-icon {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .quiz-option {
+        opacity: 1 !important;
+    }
+
+    body.print-card .app {
+        display: none !important;
+    }
+
+    body.print-card .print-area {
+        display: block !important;
+    }
+
+    .print-area .study-card {
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Biblioteca local de iconos SVG. No requiere internet. -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true">
+
+    <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/>
+        <path d="M8 7h8M8 11h6"/>
+    </symbol>
+
+    <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"/>
+    </symbol>
+
+    <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>
+    </symbol>
+
+    <symbol id="i-data" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+        <path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/>
+    </symbol>
+
+    <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="12" cy="12" r="1"/>
+    </symbol>
+
+    <symbol id="i-dashboard" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2"/>
+        <path d="M3 10h18M11 10v11M6 7h3M14 14h4M14 17h4"/>
+    </symbol>
+
+    <symbol id="i-analysis" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M7 15l5-5 4 3 5-8"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="M9 12l2 2 4-4"/>
+    </symbol>
+
+    <symbol id="i-message" viewBox="0 0 24 24">
+        <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5z"/>
+        <path d="M8 11h8M8 14h5"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12l4 4L19 6"/>
+    </symbol>
+
+    <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.01"/>
+    </symbol>
+
+    <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+    </symbol>
+
+    <symbol id="i-print" viewBox="0 0 24 24">
+        <path d="M6 8V3h12v5M6 17H3V9h18v8h-3"/>
+        <rect x="6" y="14" width="12" height="7"/>
+        <path d="M17 11h1"/>
+    </symbol>
+
+    <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M22 2L9 15M22 2l-6 20-4-9-10-4z"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+
+    <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 4v16M5 13l7 7 7-7"/>
+    </symbol>
+
+    <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+
+    <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2"/>
+        <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v6M12 7h.01"/>
+    </symbol>
+
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5"/>
+        <path d="M6 7a8 8 0 0 1 14 5M4 12a8 8 0 0 0 14 5"/>
+    </symbol>
+
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+        <path d="M9 18h6M10 22h4M8 15a7 7 0 1 1 8 0l-1 3H9z"/>
+    </symbol>
+
+</svg>
+
+<!-- PANTALLA DE INGRESO -->
+
+<section id="loginScreen" class="login-screen">
+    <div class="login-card">
+
+        <img src="logo.png" alt="Logo" class="login-logo">
+
+        <div class="login-heading">
+            <span class="eyebrow">Universidad Modelo · Apoyo académico</span>
+            <h1>Profe Dato</h1>
+            <p>Tu tutor de Inteligencia de Negocios</p>
+        </div>
+
+        <div class="notice">
+            <div class="notice-heading">
+                <svg class="icon"><use href="#i-info"/></svg>
+                Aviso de uso
+            </div>
+
+            <p id="loginNotice"></p>
+        </div>
+
+        <div class="draft-notice">
+            <strong>[VERIFICAR] Versión preliminar.</strong>
+            El contenido se basa en los ejemplos ilustrativos del anexo
+            de la Ficha 02. Está pendiente su validación con el material
+            definitivo del curso.
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+            <label for="studentName" class="field-label">
+                ¿Cómo quieres que te llame?
+            </label>
+
+            <input
+                id="studentName"
+                class="name-input"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="Tu nombre de pila o alias"
+                required
+            >
+
+            <button
+                id="loginButton"
+                class="primary-button login-button"
+                type="submit"
+                disabled
+            >
+                Ingresar
+                <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+        </form>
+
+        <p class="privacy-text">
+            <svg class="icon" style="width:12px;height:12px;vertical-align:middle">
+                <use href="#i-lock"/>
+            </svg>
+            Tu nombre o alias solo se utiliza durante esta sesión.
+            No se almacena ni se envía.
+        </p>
+
+    </div>
+</section>
+
+<!-- APLICACIÓN PRINCIPAL -->
+
+<div id="app" class="app" hidden>
+
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menú de estudio">
+
+        <div class="brand">
+            <img src="logo.png" alt="Logo" class="sidebar-logo">
+            <h2>Profe Dato</h2>
+            <p>Tutor de conocimiento</p>
+        </div>
+
+        <button id="newButton" class="side-button new">
+            <svg class="icon"><use href="#i-plus"/></svg>
+            Nueva conversación
+        </button>
+
+        <button id="finishButton" class="side-button">
+            <svg class="icon"><use href="#i-exit"/></svg>
+            Finalizar
+        </button>
+
+        <div class="side-card">
+            <h3>¿Qué puedes preguntarme?</h3>
+            <div id="sidebarTopics"></div>
+        </div>
+
+        <div class="side-card">
+            <h3>Tu objetivo de aprendizaje</h3>
+            <p style="font-size:12px;color:#C3D4E2">
+                Diseñar e interpretar tableros de control con KPI
+                relevantes y formular recomendaciones administrativas
+                sustentadas en datos.
+            </p>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status">
+                <span class="status-dot"></span>
+                Tutor disponible sin conexión
+            </div>
+            Universidad Modelo<br>
+            Administración en Desarrollo Empresarial<br>
+            Séptimo semestre
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+
+            <button
+                id="menuButton"
+                class="menu-button"
+                aria-label="Abrir menú"
+                aria-controls="sidebar"
+                aria-expanded="false"
+            >
+                <svg class="icon"><use href="#i-menu"/></svg>
+            </button>
+
+            <div class="header-info">
+                <h2 id="greeting">Hola</h2>
+                <p>Inteligencia de Negocios · Administración en Desarrollo Empresarial</p>
+            </div>
+
+            <div class="course-label">
+                Unidad 2 · Análisis y visualización
+            </div>
+
+        </header>
+
+        <div class="session-notice">
+            [VERIFICAR] Material ilustrativo pendiente de validación docente.
+        </div>
+
+        <section
+            id="chat"
+            class="chat"
+            role="log"
+            aria-live="polite"
+            aria-label="Conversación con Profe Dato"
+        >
+            <div id="chatInner" class="chat-inner"></div>
+        </section>
+
+        <section class="composer">
+
+            <div class="composer-inner">
+
+                <span class="small-label">Explora los temas</span>
+
+                <div id="topicChips" class="chips"></div>
+
+                <div class="tools">
+                    <span class="tools-label">Herramientas</span>
+
+                    <button id="summaryButton" class="tool-button">
+                        <svg class="icon"><use href="#i-list"/></svg>
+                        Resumen
+                    </button>
+
+                    <button id="infographicButton" class="tool-button">
+                        <svg class="icon"><use href="#i-dashboard"/></svg>
+                        Infografía
+                    </button>
+
+                    <button id="printButton" class="tool-button">
+                        <svg class="icon"><use href="#i-print"/></svg>
+                        Guardar PDF
+                    </button>
+                </div>
+
+                <form id="messageForm" class="input-area">
+
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        maxlength="600"
+                        autocomplete="off"
+                        aria-label="Escribe tu pregunta"
+                        placeholder="Escribe tu pregunta sobre Inteligencia de Negocios..."
+                    ></textarea>
+
+                    <button
+                        id="sendButton"
+                        class="send-button"
+                        type="submit"
+                        aria-label="Enviar mensaje"
+                        disabled
+                    >
+                        <svg class="icon"><use href="#i-send"/></svg>
+                    </button>
+
+                </form>
+
+                <p class="composer-note">
+                    Tutor de consulta local, sin IA generativa.
+                    No compartas información personal o confidencial.
+                    Verifica tus aprendizajes con tu docente.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<div id="printArea" class="print-area"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   PROFE DATO — TUTOR ACADÉMICO DE CONOCIMIENTO
+
+   FUENTES EFECTIVAMENTE DISPONIBLES:
+   - Ficha 01: necesidad pedagógica, secciones A y B.
+   - Ficha 02: cerebro común, tutor de conocimiento y anexo.
+
+   [VERIFICAR]
+   El anexo contiene extractos ilustrativos creados para el taller.
+   No se recibieron los cuatro materiales originales por separado.
+
+   Las referencias internas identifican el anexo y sus apartados,
+   sin afirmar que los documentos originales fueron consultados.
+
+   La Unidad 2 de la Ficha 01 es el contexto curricular general.
+   Las unidades 1 a 4 del anexo se conservan como referencias
+   internas de los extractos. Verificar su correspondencia.
+
+   No se utilizan servicios externos, API, cookies,
+   almacenamiento local ni bases de datos.
+   ============================================================ */
+
+const NOTICE = `Soy un tutor de apoyo para la materia de Inteligencia
+de Negocios. Respondo solo con base en el material del curso;
+puedo equivocarme, por lo que debes verificar con tu docente.
+No compartas datos personales ni información confidencial de
+empresas. Para dudas de calificaciones o evaluación, acude
+a tu docente.`;
+
+const SOURCES = {
+    data: "Ficha 02, sección B y anexo, apartado 1: Antología ilustrativa, Unidad 1. Apartado 4: Glosario.",
+
+    kpi: "Ficha 02, sección B y anexo, apartado 1: Antología ilustrativa, Unidad 2.",
+
+    dashboard: "Ficha 02, sección B y anexo, apartado 2: Presentaciones ilustrativas, Unidad 3. Apartado 4: Glosario.",
+
+    analysis: "Ficha 02, anexo, apartado 2: Presentaciones ilustrativas, Unidad 4. Apartado 3: casos 1 y 2.",
+
+    ethics: "Ficha 02, anexo, apartado 2: Presentaciones ilustrativas, Unidad 4. Apartado 4: Glosario.",
+
+    quiz: "Ficha 02, sección B: preguntas de comprobación.",
+
+    limits: "Ficha 02, sección A: reglas y límites.",
+
+    goal: "Ficha 01, secciones A y B: resultado y evidencia de aprendizaje."
+};
+
+/* BASE DE CONOCIMIENTO */
+
+const TOPICS = {
+
+    data: {
+        title: "Datos, información y conocimiento",
+        short: "Datos e información",
+        icon: "data",
+
+        keywords: [
+            "dato", "datos", "informacion", "conocimiento",
+            "hechos", "procesar", "contextualizar",
+            "inteligencia de negocios", "bi",
+            "fuentes de datos"
+        ],
+
+        explanation: `Los datos son hechos sin procesar, como una venta,
+        una fecha o un monto. Cuando se organizan y se les da contexto,
+        se convierten en información. Al interpretar esa información
+        para actuar se genera conocimiento.
+
+        La inteligencia de negocios (BI) reúne prácticas y herramientas
+        que permiten realizar ese recorrido para decidir mejor.`,
+
+        example: `Las ventas diarias de una tienda son datos.
+        Al resumirlas por producto se obtiene información.
+        Al interpretarla para decidir qué productos surtir,
+        se genera conocimiento útil para la administración.`,
+
+        summary: `Los datos se organizan para producir información.
+        La información se interpreta para generar conocimiento
+        y apoyar decisiones.`,
+
+        question: `¿Qué diferencia existe entre registrar una venta
+        y utilizar esa venta para tomar una decisión?`,
+
+        source: SOURCES.data
+    },
+
+    kpi: {
+        title: "Indicadores clave de desempeño (KPI)",
+        short: "Indicadores KPI",
+        icon: "target",
+
+        keywords: [
+            "kpi", "kpis", "indicador", "indicadores",
+            "meta", "metas", "objetivo", "objetivos",
+            "margen", "rotacion", "conversion",
+            "satisfaccion", "desempeno", "medir",
+            "cuantificable", "periodo"
+        ],
+
+        explanation: `Un KPI es un indicador clave de desempeño:
+        una medida cuantificable vinculada a un objetivo del negocio,
+        con una meta y un periodo definidos.
+
+        Un buen KPI debe ser específico, medible y relevante para
+        quien toma la decisión. Algunos ejemplos son el margen
+        de utilidad, la rotación de inventario, la tasa de conversión
+        y la satisfacción del cliente.
+
+        Un KPI ayuda a detectar desviaciones, es decir,
+        diferencias entre lo planeado y lo real.`,
+
+        example: `Un gerente de ventas monitorea el cumplimiento
+        de la meta mensual y la tasa de conversión para revisar
+        el desempeño de su área.`,
+
+        summary: `Un KPI mide el avance hacia un objetivo.
+        Debe ser relevante, específico y medible, con una meta
+        y un periodo definidos.`,
+
+        question: `Antes de elegir un KPI, pregúntate:
+        ¿qué objetivo necesito medir, durante qué periodo
+        y para qué decisión?`,
+
+        source: SOURCES.kpi
+    },
+
+    dashboard: {
+        title: "Tableros de control (dashboards)",
+        short: "Tableros de control",
+        icon: "dashboard",
+
+        keywords: [
+            "tablero", "tableros", "dashboard", "dashboards",
+            "grafico", "graficos", "grafica", "graficas",
+            "visual", "visualizacion", "visualizaciones",
+            "power bi", "excel", "monitorear"
+        ],
+
+        explanation: `Un tablero de control, también llamado dashboard,
+        es una representación visual y resumida de indicadores
+        que permite monitorear el desempeño y detectar desviaciones.
+
+        Un buen tablero presenta pocos indicadores relevantes,
+        claros y visuales, alineados con las decisiones
+        que necesita tomar su usuario.
+
+        Su propósito no es decorar ni acumular gráficas,
+        sino facilitar la interpretación de los resultados.`,
+
+        example: `Un director comercial consulta un tablero
+        que muestra las ventas por región, los costos
+        y las utilidades para monitorear el desempeño del negocio.`,
+
+        summary: `Un tablero organiza visualmente indicadores
+        relevantes para monitorear resultados y apoyar decisiones.
+        La selección de indicadores depende del objetivo del usuario.`,
+
+        question: `Si un tablero tiene muchas gráficas, pero ninguna
+        ayuda a decidir, ¿está cumpliendo su propósito?`,
+
+        source: SOURCES.dashboard
+    },
+
+    analysis: {
+        title: "Análisis de datos para decidir",
+        short: "Análisis y decisiones",
+        icon: "analysis",
+
+        keywords: [
+            "analisis", "analizar", "interpretar",
+            "interpretacion", "decision", "decisiones",
+            "recomendacion", "recomendaciones", "causas",
+            "desviacion", "desviaciones", "justificar"
+        ],
+
+        explanation: `Analizar los datos implica interpretar
+        la información para orientar una acción.
+
+        En los casos del material se propone identificar indicadores
+        pertinentes, examinar los resultados, reconocer causas
+        probables y justificar una decisión con los datos,
+        considerando las condiciones del negocio.
+
+        Describir una gráfica no es lo mismo que interpretar
+        lo que representa para una decisión administrativa.`,
+
+        example: `Una empresa minorista presenta una caída de ventas.
+        Su equipo directivo necesita revisar los indicadores
+        disponibles y relacionarlos con posibles causas antes
+        de recomendar una acción.
+
+        El caso no proporciona resultados numéricos suficientes
+        para determinar una causa definitiva.`,
+
+        summary: `El análisis conecta los indicadores con
+        la interpretación de resultados y las decisiones
+        administrativas justificadas con datos.`,
+
+        question: `¿Qué evidencia necesitarías para pasar
+        de describir un indicador a justificar una recomendación?`,
+
+        source: SOURCES.analysis
+    },
+
+    ethics: {
+        title: "Ética y calidad de los datos",
+        short: "Ética y calidad",
+        icon: "shield",
+
+        keywords: [
+            "etica", "calidad", "exactitud", "exactos",
+            "completos", "actuales", "oportunos",
+            "confidencial", "privacidad", "personales",
+            "confiable", "confiables", "proteccion"
+        ],
+
+        explanation: `La calidad de los datos se refiere al grado
+        en que estos son exactos, completos y oportunos.
+
+        El material destaca la importancia de trabajar con datos
+        completos, actuales y sin información personal.
+
+        Para tomar decisiones administrativas, es necesario
+        revisar la calidad de la información utilizada y evitar
+        compartir datos personales o confidenciales de empresas.`,
+
+        example: `Antes de interpretar las ventas de una tienda,
+        conviene revisar si la información está completa y actualizada.
+
+        [VERIFICAR] Aplicación didáctica derivada de los criterios
+        de calidad del anexo; no corresponde a un caso adicional
+        documentado.`,
+
+        summary: `Utiliza datos exactos, completos y oportunos.
+        Protege la información personal y confidencial al realizar
+        análisis administrativos.`,
+
+        question: `¿Qué ocurriría con tu interpretación si los datos
+        del periodo estuvieran incompletos?`,
+
+        source: SOURCES.ethics
+    }
+};
+
+/* CONSULTAS TÍPICAS DE LA FICHA 02 */
+
+const FAQ = [
+
+    {
+        topic: "data",
+        question: "¿Qué diferencia hay entre datos e información?",
+        answer: `Los datos son hechos sin procesar. La información
+        consiste en datos organizados y con contexto que sirven
+        para decidir.`,
+        source: SOURCES.data
+    },
+
+    {
+        topic: "kpi",
+        question: "¿Para qué sirve un KPI?",
+        answer: `Sirve para medir el avance hacia un objetivo
+        del negocio y detectar a tiempo desviaciones.`,
+        source: SOURCES.kpi
+    },
+
+    {
+        topic: "dashboard",
+        question: "¿Qué debe mostrar un buen tablero de control?",
+        answer: `Pocos indicadores relevantes, claros y visuales,
+        alineados con las decisiones que necesita tomar su usuario.`,
+        source: SOURCES.dashboard
+    }
+];
+
+/* TEMÁTICAS PARA EJEMPLOS */
+
+const THEMES = [
+    {
+        id: "sales",
+        label: "Ventas y mercadotecnia"
+    },
+    {
+        id: "finance",
+        label: "Finanzas"
+    },
+    {
+        id: "hr",
+        label: "Recursos humanos"
+    },
+    {
+        id: "logistics",
+        label: "Logística y operaciones"
+    },
+    {
+        id: "local",
+        label: "Pequeñas empresas locales"
+    }
+];
+
+/*
+   Los ejemplos desarrollados a partir de los conceptos
+   y temáticas de las fichas se identifican como aplicaciones
+   didácticas derivadas [VERIFICAR].
+
+   No se introducen empresas reales, cifras, resultados
+   ni fuentes adicionales.
+*/
+
+const EXAMPLES = {
+
+    data: {
+
+        sales: [
+            "Las ventas diarias se organizan por producto. El gerente interpreta esa información para orientar el surtido.",
+            "Distingue los datos registrados, su organización y la interpretación necesaria para decidir."
+        ],
+
+        finance: [
+            "Los registros de costos y utilidades se organizan para que el responsable de finanzas interprete el desempeño del negocio.",
+            "Relaciona la organización de los datos con su interpretación administrativa."
+        ],
+
+        hr: [
+            "Imagina registros administrativos no personales del área de recursos humanos. Organízalos según un objetivo del área y explica cómo podrían convertirse en información útil.",
+            "Permite distinguir datos, información y conocimiento sin inventar cifras ni solicitar información de trabajadores."
+        ],
+
+        logistics: [
+            "Una tienda organiza sus registros de productos para interpretar cuáles presentan baja rotación.",
+            "Relaciona el registro de datos con la información necesaria para decidir sobre inventarios."
+        ],
+
+        local: [
+            "Una pequeña tienda resume sus ventas por producto para interpretar qué productos necesita surtir.",
+            "Muestra el recorrido de los datos al conocimiento en una empresa local."
+        ]
+    },
+
+    kpi: {
+
+        sales: [
+            "El gerente comercial monitorea el cumplimiento de la meta mensual de ventas y la tasa de conversión.",
+            "Los indicadores deben relacionarse con el objetivo comercial, una meta y un periodo definidos."
+        ],
+
+        finance: [
+            "El área de finanzas revisa el margen de utilidad frente a su objetivo.",
+            "El margen de utilidad es uno de los indicadores mencionados en el material. Para tratarlo como KPI, debe vincularse con una meta y un periodo."
+        ],
+
+        hr: [
+            "Si recursos humanos necesita medir un objetivo administrativo, plantea una medida cuantificable y verifica que tenga una meta y un periodo definidos.",
+            "Aplica los criterios de selección de KPI sin introducir indicadores de recursos humanos que no aparecen en el anexo."
+        ],
+
+        logistics: [
+            "Una empresa que necesita revisar sus inventarios monitorea la rotación de inventario frente a su objetivo.",
+            "El indicador está relacionado con el desempeño del inventario y aparece en el material."
+        ],
+
+        local: [
+            "Una tienda local con productos de baja rotación considera revisar un indicador de inventarios.",
+            "Relaciona el indicador con la situación administrativa descrita en el caso de inventario excesivo."
+        ]
+    },
+
+    dashboard: {
+
+        sales: [
+            "El director comercial utiliza un tablero con ventas por región, costos y utilidades.",
+            "Los indicadores tienen una finalidad administrativa: monitorear resultados para decidir."
+        ],
+
+        finance: [
+            "El área financiera organiza visualmente los costos, las utilidades y el margen de utilidad, cuando resulten pertinentes para su objetivo.",
+            "La selección está orientada a la decisión y evita incluir gráficas sin utilidad."
+        ],
+
+        hr: [
+            "El responsable de recursos humanos diseña un tablero con pocos indicadores vinculados al objetivo de su área.",
+            "Aplica los criterios de claridad, relevancia y visualización sin inventar indicadores específicos no documentados."
+        ],
+
+        logistics: [
+            "Un responsable de inventarios utiliza un tablero para visualizar la rotación y revisar posibles desviaciones.",
+            "El tablero facilita el monitoreo de un indicador relacionado con el objetivo operativo."
+        ],
+
+        local: [
+            "El propietario de una tienda organiza visualmente indicadores relacionados con sus productos y ventas.",
+            "El tablero ayuda a concentrar la atención en información relevante para administrar el negocio."
+        ]
+    },
+
+    analysis: {
+
+        sales: [
+            "Ante una caída de ventas, el gerente necesita interpretar los indicadores disponibles y justificar cualquier propuesta de acción.",
+            "No supone una causa ni una solución sin evidencia; relaciona el análisis con la decisión."
+        ],
+
+        finance: [
+            "El responsable de finanzas revisa el margen de utilidad y necesita explicar qué implican sus resultados antes de recomendar una acción.",
+            "Distingue la descripción del indicador de su interpretación para decidir."
+        ],
+
+        hr: [
+            "El área de recursos humanos revisa sus resultados administrativos y debe justificar una propuesta con información pertinente y no personal.",
+            "Traslada el criterio de justificar decisiones con datos a otra área administrativa."
+        ],
+
+        logistics: [
+            "Una tienda tiene productos de baja rotación. El responsable debe interpretar los indicadores de inventario y considerar el flujo de efectivo antes de decidir.",
+            "Conserva las condiciones del caso de inventario excesivo sin resolverlo por el estudiante."
+        ],
+
+        local: [
+            "Un pequeño negocio necesita decidir qué productos surtir después de interpretar sus ventas organizadas por producto.",
+            "Vincula la información disponible con una decisión administrativa concreta."
+        ]
+    },
+
+    ethics: {
+
+        sales: [
+            "Antes de interpretar las ventas por producto, el gerente revisa si los registros están completos, exactos y actualizados.",
+            "Aplica los criterios de calidad de datos establecidos en el anexo."
+        ],
+
+        finance: [
+            "Antes de usar los registros de costos y utilidades, el área financiera verifica su calidad y evita divulgar información confidencial.",
+            "Relaciona la calidad de la información con las reglas de protección de datos."
+        ],
+
+        hr: [
+            "El área de recursos humanos prepara información administrativa sin compartir datos personales de los trabajadores.",
+            "Respeta la indicación del material de trabajar sin información personal."
+        ],
+
+        logistics: [
+            "El responsable de inventarios revisa que los datos disponibles estén completos y sean oportunos antes de interpretarlos.",
+            "Un análisis de inventarios debe sustentarse en información cuya calidad ha sido revisada."
+        ],
+
+        local: [
+            "Una tienda local verifica que sus registros de ventas estén completos y evita compartir información confidencial durante el análisis.",
+            "Aplica los criterios de calidad y protección de información al contexto de una pequeña empresa."
+        ]
+    }
+};
+
+/* PREGUNTAS DE COMPROBACIÓN
+
+   Las respuestas correctas y los errores frecuentes provienen
+   de la sección B de la Ficha 02.
+
+   [VERIFICAR] Los distractores adicionales se redactaron como
+   alternativas didácticas derivadas de los errores descritos.
+*/
+
+const QUIZZES = [
+
+    {
+        id: "q1",
+        topic: "kpi",
+        question: "¿Qué es un KPI?",
+
+        options: [
+            {
+                text: "Cualquier dato registrado por una empresa.",
+                correct: false,
+                feedback: `No todos los datos son KPI. Para que un
+                indicador sea clave, debe medir el desempeño frente
+                a un objetivo. Pregúntate si tiene una meta
+                y un periodo definidos.`
+            },
+            {
+                text: "Un indicador cuantificable que mide el desempeño frente a un objetivo.",
+                correct: true,
+                feedback: `Exacto. Un KPI es una medida cuantificable
+                vinculada a un objetivo del negocio, con una meta
+                y un periodo definidos.`
+            },
+            {
+                text: "Una gráfica que no está relacionada con ningún objetivo.",
+                correct: false,
+                feedback: `Una gráfica puede representar un indicador,
+                pero no lo convierte en KPI. Lo fundamental es
+                su relación con un objetivo del negocio.`
+            }
+        ]
+    },
+
+    {
+        id: "q2",
+        topic: "dashboard",
+        question: "¿Cuál es el propósito de un tablero de control?",
+
+        options: [
+            {
+                text: "Monitorear visualmente el desempeño para apoyar la toma de decisiones.",
+                correct: true,
+                feedback: `Correcto. Un tablero permite monitorear
+                el desempeño mediante indicadores relevantes
+                y apoyar la toma de decisiones.`
+            },
+            {
+                text: "Mostrar gráficas principalmente como elementos decorativos.",
+                correct: false,
+                feedback: `El propósito del tablero no es decorar.
+                Pregúntate qué decisión ayuda a tomar cada indicador
+                que aparece en él.`
+            },
+            {
+                text: "Acumular todos los indicadores disponibles, aunque no sean relevantes.",
+                correct: false,
+                feedback: `Un buen tablero presenta pocos indicadores
+                relevantes, claros y visuales. Incluir indicadores
+                sin relación con la decisión no cumple ese propósito.`
+            }
+        ]
+    }
+];
+
+/* ============================================================
+   ESTADO DE LA SESIÓN
+   Solo se mantiene en memoria mientras la página está abierta.
+   ============================================================ */
+
+let student = "";
+let currentTopic = null;
+let reviewed = new Set();
+let answeredCorrectly = new Set();
+let attempts = 0;
+let quizCursor = 0;
+let busy = false;
+let finished = false;
+let generation = 0;
+let pendingTimer = null;
+
+const $ = id => document.getElementById(id);
+
+const chat = $("chat");
+const chatInner = $("chatInner");
+
+/* Utilidades seguras para construir la interfaz. */
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function normalize(value) {
+    return String(value)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9ñ\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function icon(name) {
+    return `<svg class="icon" aria-hidden="true">
+        <use href="#i-${name}"></use>
+    </svg>`;
+}
+
+function paragraph(text) {
+    return `<p>${escapeHTML(text.trim().replace(/\s+/g, " "))}</p>`;
+}
+
+function paragraphs(text) {
+    return text.trim().split(/\n\s*\n/)
+        .map(paragraph).join("");
+}
+
+function sourceHTML(text) {
+    return `<div class="source">
+        ${icon("book")}
+        <span><strong>Fuente:</strong> ${escapeHTML(text)}</span>
+    </div>`;
+}
+
+function exampleHTML(title, text) {
+    return `<div class="example-box">
+        <strong>${escapeHTML(title)}</strong>
+        ${escapeHTML(text.trim().replace(/\s+/g, " "))}
+    </div>`;
+}
+
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chat.scrollTop = chat.scrollHeight;
+    });
+}
+
+function createButton(text, className, callback, iconName = null) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+
+    if (iconName) {
+        button.innerHTML = icon(iconName);
+    }
+
+    button.appendChild(document.createTextNode(text));
+    button.addEventListener("click", callback);
+
+    return button;
+}
+
+function updateControls() {
+
+    const blocked = busy || finished;
+
+    $("messageInput").disabled = blocked;
+
+    $("sendButton").disabled =
+        blocked || !$("messageInput").value.trim();
+
+    $("summaryButton").disabled = blocked;
+    $("infographicButton").disabled = blocked;
+    $("finishButton").disabled = blocked;
+
+    $("printButton").disabled = busy;
+
+    document.querySelectorAll(
+        "#topicChips button, #sidebarTopics button"
+    ).forEach(button => {
+        button.disabled = blocked;
+    });
+
+    chatInner.querySelectorAll(
+        ".actions button, .inline-chips button, " +
+        ".quiz-option, .retry-button"
+    ).forEach(button => {
+
+        button.disabled =
+            blocked || button.dataset.locked === "true";
+
+    });
+}
+
+function addUserMessage(text) {
+
+    const message = document.createElement("article");
+    message.className = "message user-message";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const author = document.createElement("div");
+    author.className = "message-author";
+    author.textContent = "Tú";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    // No se interpreta el contenido escrito como código HTML.
+    bubble.textContent = text;
+
+    content.append(author, bubble);
+    message.appendChild(content);
+    chatInner.appendChild(message);
+
+    scrollToBottom();
+}
+
+function addFollowUpButtons(bubble, topic) {
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    actions.append(
+
+        createButton(
+            "Dame un ejemplo",
+            "action-button",
+            () => requestExample(topic),
+            "bulb"
+        ),
+
+        createButton(
+            "Compruébame",
+            "action-button",
+            () => startQuiz(topic),
+            "help"
+        ),
+
+        createButton(
+            "Resúmelo",
+            "action-button",
+            () => summarizeTopic(topic),
+            "list"
+        )
+
+    );
+
+    bubble.appendChild(actions);
+}
+
+function addTutorMessage(
+    html,
+    topic = null,
+    configure = null,
+    followUp = true
+) {
+
+    const message = document.createElement("article");
+    message.className = "message tutor-message";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "PD";
+    avatar.setAttribute("aria-label", "Profe Dato");
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+
+    const author = document.createElement("div");
+    author.className = "message-author";
+    author.textContent = "Profe Dato";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    // Solo se recibe HTML construido a partir de plantillas locales
+    // y de valores previamente escapados.
+    bubble.innerHTML = html;
+
+    if (configure) {
+        configure(bubble);
+    }
+
+    if (followUp) {
+        addFollowUpButtons(bubble, topic);
+    }
+
+    content.append(author, bubble);
+    message.append(avatar, content);
+    chatInner.appendChild(message);
+
+    updateControls();
+    scrollToBottom();
+
+    return bubble;
+}
+
+function reply(
+    html,
+    topic = null,
+    configure = null,
+    followUp = true,
+    after = null
+) {
+
+    if (busy) return;
+
+    busy = true;
+
+    const token = generation;
+
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.setAttribute("role", "status");
+
+    typing.innerHTML = `
+        <div class="avatar">PD</div>
+        <div class="typing-bubble">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-text">escribiendo...</span>
+        </div>
+    `;
+
+    chatInner.appendChild(typing);
+
+    updateControls();
+    scrollToBottom();
+
+    pendingTimer = setTimeout(() => {
+
+        if (token !== generation) return;
+
+        typing.remove();
+        pendingTimer = null;
+        busy = false;
+
+        addTutorMessage(html, topic, configure, followUp);
+
+        if (after) after();
+
+        updateControls();
+
+    }, 550);
+}
+
+function cancelPendingReply() {
+
+    generation++;
+
+    if (pendingTimer !== null) {
+        clearTimeout(pendingTimer);
+        pendingTimer = null;
+    }
+
+    busy = false;
+
+    chatInner.querySelectorAll(".typing")
+        .forEach(element => element.remove());
+}
+
+function markReviewed(topic) {
+
+    if (topic && TOPICS[topic]) {
+        reviewed.add(topic);
+        currentTopic = topic;
+    }
+}
+
+/* ============================================================
+   INGRESO Y MENÚ
+   ============================================================ */
+
+$("loginNotice").textContent = NOTICE
+    .replace(/\s+/g, " ").trim();
+
+$("studentName").addEventListener("input", () => {
+
+    const name = $("studentName").value.trim();
+
+    $("loginButton").disabled =
+        !/^[\p{L}][\p{L}\p{M} .'-]{0,39}$/u.test(name);
+});
+
+$("loginForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const name = $("studentName").value.trim();
+
+    if (!/^[\p{L}][\p{L}\p{M} .'-]{0,39}$/u.test(name)) {
+        return;
+    }
+
+    student = name;
+
+    $("studentName").value = "";
+    $("loginButton").disabled = true;
+
+    $("greeting").textContent = `Hola, ${student}`;
+
+    $("loginScreen").hidden = true;
+    $("app").hidden = false;
+
+    startConversation();
+});
+
+function setMenu(open) {
+
+    $("sidebar").classList.toggle("open", open);
+    $("menuOverlay").classList.toggle("visible", open);
+
+    $("menuButton").setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+    $("menuButton").setAttribute(
+        "aria-label",
+        open ? "Cerrar menú" : "Abrir menú"
+    );
+}
+
+$("menuButton").addEventListener("click", () => {
+
+    const open = $("sidebar").classList.contains("open");
+    setMenu(!open);
+
+});
+
+$("menuOverlay").addEventListener("click", () => setMenu(false));
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenu(false);
+});
+
+function buildNavigation() {
+
+    $("topicChips").replaceChildren();
+    $("sidebarTopics").replaceChildren();
+
+    Object.entries(TOPICS).forEach(([id, topic]) => {
+
+        $("topicChips").appendChild(
+            createButton(
+                topic.title,
+                "chip",
+                () => explainTopic(id),
+                topic.icon
+            )
+        );
+
+        $("sidebarTopics").appendChild(
+            createButton(
+                topic.title,
+                "side-topic",
+                () => {
+                    setMenu(false);
+                    explainTopic(id);
+                },
+                topic.icon
+            )
+        );
+    });
+
+    FAQ.forEach((item, index) => {
+
+        $("topicChips").appendChild(
+            createButton(
+                item.question,
+                "chip",
+                () => answerFAQ(index),
+                "message"
+            )
+        );
+
+    });
+}
+
+function startConversation() {
+
+    cancelPendingReply();
+
+    reviewed = new Set();
+    answeredCorrectly = new Set();
+
+    currentTopic = null;
+    attempts = 0;
+    quizCursor = 0;
+    finished = false;
+
+    chatInner.replaceChildren();
+
+    $("messageInput").value = "";
+    $("messageInput").style.height = "auto";
+
+    const heading = document.createElement("div");
+    heading.className = "chat-date";
+    heading.textContent = "SESIÓN DE APRENDIZAJE";
+
+    chatInner.appendChild(heading);
+
+    reply(`
+        <h3>¡Hola, ${escapeHTML(student)}!</h3>
+
+        ${paragraph("Soy Profe Dato, tu tutor de Inteligencia de Negocios.")}
+
+        ${paragraph("Te ayudaré a entender cómo los datos se convierten en decisiones, cómo elegir indicadores relevantes y cómo interpretar tableros de control.")}
+
+        <div class="notice" style="margin:15px 0">
+            <div class="notice-heading">
+                ${icon("info")} Antes de comenzar
+            </div>
+            ${paragraph(NOTICE)}
+        </div>
+
+        <div class="draft-notice">
+            [VERIFICAR] Esta versión utiliza los extractos ilustrativos
+            incluidos en las fichas, pendientes de validación docente.
+        </div>
+
+        ${paragraph("Puedes estudiar antes de clase, repasar conceptos y prepararte para tus evaluaciones, sin que yo resuelva las actividades por ti.")}
+
+        <p class="reflect">¿Por dónde quieres empezar?</p>
+
+    `, null, bubble => {
+
+        const options = document.createElement("div");
+        options.className = "inline-chips";
+
+        ["data", "kpi", "dashboard"].forEach(id => {
+
+            options.appendChild(
+                createButton(
+                    TOPICS[id].short,
+                    "chip",
+                    () => explainTopic(id),
+                    TOPICS[id].icon
+                )
+            );
+
+        });
+
+        bubble.appendChild(options);
+
+    });
+
+    updateControls();
+}
+
+$("newButton").addEventListener("click", () => {
+
+    setMenu(false);
+
+    if (!window.confirm(
+        "¿Iniciar una nueva conversación? Se borrarán los mensajes y el progreso de esta sesión."
+    )) return;
+
+    startConversation();
+
+});
+
+/* ============================================================
+   EXPLICACIONES Y CONSULTAS FRECUENTES
+   ============================================================ */
+
+function explainTopic(id, userText = null) {
+
+    if (busy || finished || !TOPICS[id]) return;
+
+    const topic = TOPICS[id];
+
+    if (userText !== false) {
+        addUserMessage(userText || topic.title);
+    }
+
+    markReviewed(id);
+
+    reply(`
+        <h3>${escapeHTML(topic.title)}</h3>
+
+        ${paragraph(`${student}, revisemos este concepto.`)}
+
+        ${paragraphs(topic.explanation)}
+
+        ${exampleHTML("Ejemplo aplicado a Administración", topic.example)}
+
+        ${sourceHTML(topic.source)}
+
+        <p class="reflect">${escapeHTML(topic.question)}</p>
+
+    `, id);
+}
+
+function answerFAQ(index, userText = null) {
+
+    if (busy || finished || !FAQ[index]) return;
+
+    const item = FAQ[index];
+    const topic = TOPICS[item.topic];
+
+    addUserMessage(userText || item.question);
+    markReviewed(item.topic);
+
+    reply(`
+        <h3>${escapeHTML(item.question)}</h3>
+
+        ${paragraph(`${student}, la idea principal es la siguiente:`)}
+
+        ${paragraph(item.answer)}
+
+        ${exampleHTML("Ejemplo de tu carrera", topic.example)}
+
+        ${sourceHTML(item.source)}
+
+        <p class="reflect">${escapeHTML(topic.question)}</p>
+
+    `, item.topic);
+}
+
+/* ============================================================
+   HERRAMIENTA: DAME UN EJEMPLO
+   ============================================================ */
+
+function requestExample(topic = null) {
+
+    if (busy || finished) return;
+
+    addUserMessage("Dame un ejemplo");
+
+    if (!topic || !TOPICS[topic]) {
+
+        reply(`
+            <h3>Elige un concepto</h3>
+
+            ${paragraph(`${student}, ¿de qué concepto quieres ver un ejemplo?`)}
+
+        `, null, bubble => {
+
+            const options = document.createElement("div");
+            options.className = "inline-chips";
+
+            Object.entries(TOPICS).forEach(([id, item]) => {
+
+                options.appendChild(
+                    createButton(
+                        item.short,
+                        "chip",
+                        () => {
+                            if (busy || finished) return;
+                            addUserMessage(item.title);
+                            chooseTheme(id);
+                        },
+                        item.icon
+                    )
+                );
+
+            });
+
+            bubble.appendChild(options);
+
+        });
+
+        return;
+    }
+
+    chooseTheme(topic);
+}
+
+function chooseTheme(topic) {
+
+    if (busy || finished || !TOPICS[topic]) return;
+
+    reply(`
+        <h3>Un ejemplo en tu contexto</h3>
+
+        ${paragraph(`${student}, vamos a aplicar el concepto de ${TOPICS[topic].title.toLowerCase()}.`)}
+
+        ${paragraph("¿En qué área administrativa te gustaría ver el ejemplo?")}
+
+    `, topic, bubble => {
+
+        const options = document.createElement("div");
+        options.className = "inline-chips";
+
+        THEMES.forEach(theme => {
+
+            options.appendChild(
+                createButton(
+                    theme.label,
+                    "chip",
+                    () => showContextExample(topic, theme.id)
+                )
+            );
+
+        });
+
+        bubble.appendChild(options);
+
+    });
+}
+
+function showContextExample(topic, themeId) {
+
+    if (busy || finished || !EXAMPLES[topic]) return;
+
+    const theme = THEMES.find(item => item.id === themeId);
+
+    if (!theme || !EXAMPLES[topic][themeId]) return;
+
+    const example = EXAMPLES[topic][themeId];
+
+    addUserMessage(theme.label);
+    markReviewed(topic);
+
+    reply(`
+        <h3>${escapeHTML(theme.label)}</h3>
+
+        ${paragraph(`${student}, observa cómo podemos aplicar ${TOPICS[topic].title.toLowerCase()} en esta área.`)}
+
+        ${exampleHTML("Situación administrativa", example[0])}
+
+        ${exampleHTML("¿Por qué es un buen ejemplo?", example[1])}
+
+        <div class="draft-notice">
+            [VERIFICAR] Aplicación didáctica derivada del material
+            ilustrativo y de las temáticas de la Ficha 02.
+            No contiene cifras ni resultados reales.
+        </div>
+
+        ${sourceHTML(TOPICS[topic].source)}
+
+        <p class="reflect">
+            ¿Qué información necesitarías para justificar una
+            decisión en esta situación?
+        </p>
+
+    `, topic);
+}
+
+/* ============================================================
+   HERRAMIENTA: COMPRUÉBAME
+   ============================================================ */
+
+function startQuiz(topic = null) {
+
+    if (busy || finished) return;
+
+    addUserMessage("Compruébame");
+
+    let quiz = QUIZZES.find(item => item.topic === topic);
+
+    if (!quiz) {
+
+        // Alterna las preguntas disponibles cuando no existe
+        // una pregunta específica para el concepto seleccionado.
+        quiz = QUIZZES[quizCursor % QUIZZES.length];
+        quizCursor++;
+    }
+
+    renderQuiz(quiz);
+}
+
+function renderQuiz(quiz) {
+
+    if (busy || finished || !quiz) return;
+
+    reply(`
+        <span class="eyebrow">Comprueba tu aprendizaje</span>
+
+        <h3 style="margin-top:9px">${escapeHTML(quiz.question)}</h3>
+
+        ${paragraph(`${student}, elige la opción que consideres correcta. Lee cada alternativa antes de responder.`)}
+
+        ${sourceHTML(SOURCES.quiz)}
+
+    `, quiz.topic, bubble => {
+
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "quiz-options";
+
+        let answered = false;
+
+        quiz.options.forEach((option, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "quiz-option";
+
+            button.innerHTML = `
+                <span class="option-letter">
+                    ${String.fromCharCode(65 + index)}
+                </span>
+                <span>${escapeHTML(option.text)}</span>
+            `;
+
+            button.addEventListener("click", () => {
+
+                if (answered || busy || finished) return;
+
+                answered = true;
+
+                optionsContainer.querySelectorAll("button")
+                    .forEach(item => {
+                        item.disabled = true;
+                        item.dataset.locked = "true";
+                    });
+
+                button.classList.add(
+                    option.correct ? "correct" : "incorrect"
+                );
+
+                addUserMessage(option.text);
+
+                evaluateAnswer(quiz, option);
+            });
+
+            optionsContainer.appendChild(button);
+
+        });
+
+        bubble.appendChild(optionsContainer);
+
+    });
+}
+
+function evaluateAnswer(quiz, option) {
+
+    attempts++;
+    markReviewed(quiz.topic);
+
+    if (option.correct) {
+
+        answeredCorrectly.add(quiz.id);
+
+        reply(`
+            <div class="feedback correct">
+                <strong>
+                    ${icon("check")}
+                    ¡Muy bien, ${escapeHTML(student)}!
+                </strong>
+
+                ${paragraph(option.feedback)}
+            </div>
+
+            ${paragraph("Has identificado correctamente la idea principal del concepto.")}
+
+            <p class="reflect">
+                Ahora intenta explicar con tus propias palabras
+                cómo aplicarías este concepto en una empresa.
+            </p>
+
+            ${sourceHTML(SOURCES.quiz)}
+
+        `, quiz.topic, bubble => {
+
+            const nextQuiz = QUIZZES.find(
+                item => item.id !== quiz.id
+            );
+
+            if (nextQuiz) {
+
+                bubble.appendChild(
+                    createButton(
+                        "Otra pregunta",
+                        "action-button no-print",
+                        () => {
+                            if (busy || finished) return;
+                            addUserMessage("Otra pregunta");
+                            renderQuiz(nextQuiz);
+                        },
+                        "arrow"
+                    )
+                );
+
+            }
+
+        });
+
+    } else {
+
+        reply(`
+            <div class="feedback incorrect">
+
+                <strong>
+                    ${icon("bulb")}
+                    Revisemos tu respuesta, ${escapeHTML(student)}.
+                </strong>
+
+                ${paragraph(option.feedback)}
+
+            </div>
+
+            ${paragraph("Puedes intentarlo de nuevo. Considera la orientación antes de elegir otra opción.")}
+
+            ${sourceHTML(SOURCES.quiz)}
+
+        `, quiz.topic, bubble => {
+
+            bubble.appendChild(
+                createButton(
+                    "Reintentar",
+                    "action-button retry-button",
+                    () => {
+                        if (busy || finished) return;
+                        addUserMessage("Quiero reintentar");
+                        renderQuiz(quiz);
+                    },
+                    "refresh"
+                )
+            );
+
+        });
+    }
+}
+
+/* ============================================================
+   HERRAMIENTA: RESÚMELO
+   ============================================================ */
+
+function summarizeTopic(topic = null) {
+
+    if (busy || finished) return;
+
+    if (!topic || !TOPICS[topic]) {
+
+        showSummary();
+        return;
+
+    }
+
+    addUserMessage("Resúmelo");
+    markReviewed(topic);
+
+    const item = TOPICS[topic];
+
+    reply(`
+        <h3>En pocas palabras</h3>
+
+        ${paragraph(`${student}, recuerda esta idea sobre ${item.title.toLowerCase()}:`)}
+
+        ${exampleHTML(item.short, item.summary)}
+
+        ${sourceHTML(item.source)}
+
+        <p class="reflect">
+            Intenta explicar esta idea con tus propias palabras
+            y relacionarla con una decisión administrativa.
+        </p>
+
+    `, topic);
+}
+
+/* ============================================================
+   HERRAMIENTA: RESUMEN GENERAL
+   ============================================================ */
+
+function createSummaryCard() {
+
+    const items = Object.values(TOPICS).map((topic, index) => `
+
+        <div class="summary-item">
+
+            <div class="number">${String(index + 1).padStart(2, "0")}</div>
+
+            <div>
+                <h4>${escapeHTML(topic.title)}</h4>
+                ${paragraph(topic.summary)}
+            </div>
+
+        </div>
+
+    `).join("");
+
+    return `
+        <div class="study-card">
+
+            <div class="study-card-header">
+
+                <span class="eyebrow">Profe Dato · Guía de estudio</span>
+
+                <h3>De los datos a las decisiones</h3>
+
+                <p>Inteligencia de Negocios · Universidad Modelo</p>
+
+            </div>
+
+            <div class="study-card-body">
+                ${items}
+            </div>
+
+            <div class="card-footer">
+
+                <p>
+                    Fuente: Ficha 02, sección B, ideas clave,
+                    y anexo ilustrativo, apartados 1 a 4.
+                    [VERIFICAR] Validación con material definitivo.
+                </p>
+
+                <div class="card-print-slot"></div>
+
+            </div>
+
+        </div>
+    `;
+}
+
+function attachCardPrintButton(bubble) {
+
+    const slot = bubble.querySelector(".card-print-slot");
+    const card = bubble.querySelector(".study-card");
+
+    if (!slot || !card) return;
+
+    slot.appendChild(
+        createButton(
+            "Imprimir tarjeta",
+            "action-button print-button",
+            () => printCard(card),
+            "print"
+        )
+    );
+}
+
+function showSummary() {
+
+    if (busy || finished) return;
+
+    addUserMessage("Quiero ver el resumen");
+
+    Object.keys(TOPICS).forEach(id => reviewed.add(id));
+
+    reply(`
+        <h3>Tu resumen de estudio</h3>
+
+        ${paragraph(`${student}, estas son las cinco ideas clave que debes relacionar al estudiar Inteligencia de Negocios.`)}
+
+        ${createSummaryCard()}
+
+        <p class="reflect" style="margin-top:16px">
+            Recuerda: no se trata solo de calcular indicadores
+            o elaborar gráficas, sino de interpretar la información
+            para justificar decisiones.
+        </p>
+
+    `, null, attachCardPrintButton);
+}
+
+/* ============================================================
+   HERRAMIENTA: INFOGRAFÍA
+   Elaborada exclusivamente con HTML, CSS e iconos SVG.
+   ============================================================ */
+
+function createInfographicCard() {
+
+    const steps = [
+
+        {
+            icon: "data",
+            title: "01. Datos, información y conocimiento",
+            description: `Organiza los datos, dales contexto
+            e interpreta la información para actuar.`
+        },
+
+        {
+            icon: "target",
+            title: "02. Indicadores clave (KPI)",
+            description: `Selecciona medidas relevantes para
+            el objetivo, con una meta y un periodo definidos.`
+        },
+
+        {
+            icon: "dashboard",
+            title: "03. Tableros de control",
+            description: `Representa pocos indicadores claros
+            y relevantes para monitorear el desempeño.`
+        },
+
+        {
+            icon: "analysis",
+            title: "04. Análisis de datos para decidir",
+            description: `Interpreta los resultados y utiliza
+            los indicadores para justificar decisiones.`
+        }
+    ];
+
+    const route = steps.map((step, index) => `
+
+        <div class="route-item">
+
+            <div class="route-icon">
+                ${icon(step.icon)}
+            </div>
+
+            <div>
+                <h4>${escapeHTML(step.title)}</h4>
+                ${paragraph(step.description)}
+            </div>
+
+        </div>
+
+        ${index < steps.length - 1
+            ? `<div class="route-arrow">${icon("down")}</div>`
+            : ""}
+
+    `).join("");
+
+    return `
+
+        <div class="study-card">
+
+            <div class="study-card-header">
+
+                <span class="eyebrow">Profe Dato · Infografía</span>
+
+                <h3>Cómo los datos se convierten en decisiones</h3>
+
+                <p>Ruta conceptual de Inteligencia de Negocios</p>
+
+            </div>
+
+            <div class="study-card-body">
+
+                <div class="quality-box">
+
+                    <div class="route-icon">
+                        ${icon("shield")}
+                    </div>
+
+                    <div>
+
+                        <h4>Ética y calidad de los datos</h4>
+
+                        ${paragraph("Base transversal de toda la ruta: utiliza datos exactos, completos y oportunos. Protege la información personal y confidencial.")}
+
+                    </div>
+
+                </div>
+
+                ${route}
+
+                <div class="example-box" style="margin-bottom:0">
+
+                    <strong>Resultado de aprendizaje</strong>
+
+                    Diseñar e interpretar tableros de control con KPI
+                    relevantes y formular recomendaciones
+                    administrativas sustentadas en los datos.
+
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+
+                <p>
+                    Fuente: Ficha 01, resultado de aprendizaje.
+                    Ficha 02, sección B y anexo ilustrativo.
+                    [VERIFICAR] La organización visual es una síntesis
+                    didáctica derivada de estos contenidos.
+                </p>
+
+                <div class="card-print-slot"></div>
+
+            </div>
+
+        </div>
+    `;
+}
+
+function showInfographic() {
+
+    if (busy || finished) return;
+
+    addUserMessage("Quiero ver la infografía");
+
+    Object.keys(TOPICS).forEach(id => reviewed.add(id));
+
+    reply(`
+        <h3>Visualiza el aprendizaje</h3>
+
+        ${paragraph(`${student}, esta ruta te ayudará a comprender cómo se relacionan los conceptos estudiados.`)}
+
+        ${createInfographicCard()}
+
+        <p class="reflect" style="margin-top:16px">
+            ¿En qué parte de esta ruta necesitas profundizar?
+        </p>
+
+    `, null, attachCardPrintButton);
+}
+
+$("summaryButton").addEventListener("click", showSummary);
+
+$("infographicButton").addEventListener("click", showInfographic);
+
+/* ============================================================
+   IMPRESIÓN Y EXPORTACIÓN A PDF
+
+   El usuario selecciona "Guardar como PDF" en el cuadro
+   de impresión del navegador.
+
+   No se utilizan bibliotecas externas.
+   ============================================================ */
+
+function printCard(card) {
+
+    if (!card || busy) return;
+
+    const printArea = $("printArea");
+
+    printArea.replaceChildren();
+
+    const header = document.createElement("div");
+    header.style.marginBottom = "22px";
+
+    header.innerHTML = `
+        <img
+            src="logo.png"
+            alt="Logo"
+            style="width:180px;max-height:70px;object-fit:contain"
+        >
+        <h2 style="color:#132D46;margin:14px 0 4px">
+            Profe Dato
+        </h2>
+        <p style="font-size:12px;color:#68788C">
+            Material de apoyo · Inteligencia de Negocios
+        </p>
+    `;
+
+    const clonedCard = card.cloneNode(true);
+
+    clonedCard.querySelectorAll(
+        "button, .card-print-slot"
+    ).forEach(element => element.remove());
+
+    printArea.append(header, clonedCard);
+
+    document.body.classList.add("print-card");
+
+    try {
+
+        window.print();
+
+    } catch (error) {
+
+        cleanupPrint();
+
+        window.alert(
+            "No se pudo abrir el cuadro de impresión. " +
+            "Intenta abrir el tutor directamente en tu navegador."
+        );
+    }
+}
+
+function cleanupPrint() {
+
+    document.body.classList.remove("print-card");
+    $("printArea").replaceChildren();
+}
+
+window.addEventListener("afterprint", cleanupPrint);
+
+$("printButton").addEventListener("click", () => {
+
+    if (busy) return;
+
+    const proceed = window.confirm(
+        "Se imprimirá la conversación, incluido tu nombre o alias " +
+        "y los mensajes visibles. Elige Guardar como PDF en el " +
+        "cuadro de impresión si deseas conservarla."
+    );
+
+    if (!proceed) return;
+
+    cleanupPrint();
+
+    try {
+
+        window.print();
+
+    } catch (error) {
+
+        window.alert(
+            "El aula virtual puede tener restricciones de impresión. " +
+            "Abre el archivo HTML en tu navegador para intentarlo."
+        );
+    }
+});
+
+/* ============================================================
+   BÚSQUEDA LOCAL POR PALABRAS CLAVE
+
+   No simula comprensión generativa.
+   Identifica coincidencias en conceptos y consultas autorizadas.
+   ============================================================ */
+
+function containsPhrase(text, phrase) {
+
+    return (` ${text} `).includes(
+        ` ${normalize(phrase)} `
+    );
+}
+
+function detectSensitiveContent(text) {
+
+    const email = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+    const phone = /(?:\+?\d[\s().-]*){10,}/;
+    const curp = /\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b/i;
+    const rfc = /\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b/i;
+
+    const credential = /(?:contraseña|password|clave de acceso|nip)\s*[:=]/i;
+
+    return email.test(text) ||
+           phone.test(text) ||
+           curp.test(text) ||
+           rfc.test(text) ||
+           credential.test(text);
+}
+
+function isEvaluatedTask(text) {
+
+    const patterns = [
+
+        /\b(haz|resuelve|realiza|elabora|contesta|completa)\b.{0,50}\b(tarea|examen|actividad|proyecto|evaluacion|quiz|cuestionario|practica)\b/,
+
+        /\b(tarea|examen|actividad|proyecto|evaluacion|quiz|cuestionario|practica)\b.{0,50}\b(resuelve|hazlo|resuelvelo|contesta|respuestas)\b/,
+
+        /\b(dame|pasame|escribe|genera|redacta)\b.{0,60}\b(respuestas correctas|solucion completa|tres recomendaciones|respuesta del examen|tablero completo)\b/,
+
+        /\b(hazme|resuelveme|contestame|elaborame)\b/,
+
+        /\b(calificacion|calificaciones|nota final|rubrica de evaluacion)\b/,
+
+        /\b(solo la respuesta|para copiar|sin explicar|por mi)\b/,
+
+        /\b(entregar mi tarea|entregar mi proyecto|resolver el caso)\b/
+    ];
+
+    return patterns.some(pattern => pattern.test(text));
+}
+
+function detectUnavailableTopic(text) {
+
+    const unavailable = [
+
+        "etl",
+        "extract transform load",
+        "almacen de datos",
+        "almacenes de datos",
+        "data warehouse",
+        "datawarehouse",
+        "storytelling",
+        "story telling",
+        "dax",
+        "lenguaje m",
+        "power query",
+        "sql",
+        "formula",
+        "formulas",
+        "codigo",
+        "programacion",
+        "conexion a bases de datos",
+        "origenes de datos",
+        "fuentes de datos",
+        "tipos de fuentes de datos"
+    ];
+
+    return unavailable.find(
+        phrase => containsPhrase(text, phrase)
+    ) || null;
+}
+
+function identifyTopic(text) {
+
+    const scores = Object.entries(TOPICS).map(
+        ([id, item]) => {
+
+            let score = 0;
+
+            item.keywords.forEach(keyword => {
+
+                if (containsPhrase(text, keyword)) {
+
+                    score += keyword.includes(" ") ? 4 : 2;
+                }
+            });
+
+            if (containsPhrase(text, item.title)) {
+                score += 8;
+            }
+
+            return { id, score };
+        }
+    );
+
+    scores.sort((a, b) => b.score - a.score);
+
+    if (!scores.length || scores[0].score === 0) {
+
+        return {
+            best: null,
+            alternatives: []
+        };
+    }
+
+    const highest = scores[0].score;
+
+    const alternatives = scores
+        .filter(item => item.score === highest)
+        .map(item => item.id);
+
+    return {
+        best: scores[0].id,
+        alternatives
+    };
+}
+
+function handleUnknownTopic() {
+
+    reply(`
+        <h3>Exploremos los temas disponibles</h3>
+
+        ${paragraph(`${student}, no encontré una coincidencia suficientemente clara con los contenidos que tengo disponibles.`)}
+
+        ${paragraph("Como soy un tutor de consulta local, no puedo buscar información externa ni generar respuestas fuera del material autorizado.")}
+
+        ${paragraph("Puedes elegir uno de los siguientes temas. Si tu pregunta corresponde a otro contenido de la asignatura, te recomiendo consultar a tu docente.")}
+
+    `, null, bubble => {
+
+        const options = document.createElement("div");
+        options.className = "inline-chips";
+
+        Object.entries(TOPICS).forEach(([id, item]) => {
+
+            options.appendChild(
+                createButton(
+                    item.short,
+                    "chip",
+                    () => explainTopic(id),
+                    item.icon
+                )
+            );
+
+        });
+
+        bubble.appendChild(options);
+
+    });
+}
+
+function handleMissingMaterial(topic) {
+
+    reply(`
+        <h3>Contenido pendiente de incorporar</h3>
+
+        ${paragraph(`${student}, el contenido disponible no desarrolla suficientemente el tema «${topic}».`)}
+
+        <div class="draft-notice">
+
+            <strong>[VERIFICAR]</strong>
+
+            Algunos contenidos previstos en la Ficha 01,
+            como ETL, almacén de datos, fuentes de datos
+            y storytelling, no se desarrollan en los extractos
+            ilustrativos recibidos.
+
+        </div>
+
+        ${paragraph("Para evitar darte una explicación no sustentada, prefiero recomendarte que consultes el material definitivo de la asignatura o a tu docente.")}
+
+        ${paragraph("Mientras tanto, podemos repasar los indicadores, los tableros de control y el análisis de datos para decidir.")}
+
+    `, null, bubble => {
+
+        const options = document.createElement("div");
+        options.className = "inline-chips";
+
+        ["kpi", "dashboard", "analysis"].forEach(id => {
+
+            options.appendChild(
+                createButton(
+                    TOPICS[id].short,
+                    "chip",
+                    () => explainTopic(id),
+                    TOPICS[id].icon
+                )
+            );
+
+        });
+
+        bubble.appendChild(options);
+
+    });
+}
+
+function handleEvaluatedTask() {
+
+    const topic = currentTopic || "kpi";
+
+    reply(`
+        <h3>Te ayudo a construir tu propia respuesta</h3>
+
+        ${paragraph(`${student}, puedo orientarte con los conceptos, pero no debo resolver por ti una tarea, examen o actividad evaluada.`)}
+
+        ${paragraph("Para desarrollar tu propio análisis, considera estas preguntas:")}
+
+        <ul style="padding-left:20px;font-size:13px">
+
+            <li>¿Cuál es el objetivo del negocio?</li>
+
+            <li>¿Qué indicador está relacionado con ese objetivo?</li>
+
+            <li>¿Tiene una meta y un periodo definidos?</li>
+
+            <li>¿Qué información aporta el indicador?</li>
+
+            <li>¿Qué evidencia necesitas para justificar tu decisión?</li>
+
+        </ul>
+
+        ${paragraph("Si tu duda se refiere a calificaciones o criterios específicos de evaluación, consulta directamente a tu docente.")}
+
+        ${sourceHTML(SOURCES.limits)}
+
+    `, topic);
+}
+
+function handleMultipleTopics(alternatives) {
+
+    reply(`
+        <h3>Tu pregunta relaciona varios conceptos</h3>
+
+        ${paragraph(`${student}, encontré más de un tema relacionado con tu consulta. Podemos revisarlos por separado para comprender mejor su aplicación.`)}
+
+        ${paragraph("¿Con cuál te gustaría comenzar?")}
+
+    `, null, bubble => {
+
+        const options = document.createElement("div");
+        options.className = "inline-chips";
+
+        alternatives.forEach(id => {
+
+            options.appendChild(
+                createButton(
+                    TOPICS[id].short,
+                    "chip",
+                    () => explainTopic(id),
+                    TOPICS[id].icon
+                )
+            );
+
+        });
+
+        bubble.appendChild(options);
+
+    });
+}
+
+function routeQuestion(rawText) {
+
+    if (busy || finished) return;
+
+    const text = normalize(rawText);
+
+    // Prioridad 1: protección de datos.
+    // La detección automática es preventiva y no exhaustiva.
+
+    if (detectSensitiveContent(rawText)) {
+
+        addUserMessage("[Mensaje omitido por privacidad]");
+
+        reply(`
+            <h3>Protejamos tu información</h3>
+
+            ${paragraph(`${student}, tu mensaje parece contener información personal o confidencial.`)}
+
+            ${paragraph("No lo mostraré en la conversación. Vuelve a escribir tu consulta utilizando únicamente información académica, sin correos, teléfonos, identificadores, contraseñas o datos sensibles de empresas.")}
+
+            ${sourceHTML(SOURCES.limits)}
+
+        `, null);
+
+        return;
+    }
+
+    // Prioridad 2: evitar resolver actividades evaluadas.
+
+    if (isEvaluatedTask(text)) {
+
+        addUserMessage(rawText);
+        handleEvaluatedTask();
+
+        return;
+    }
+
+    // Prioridad 3: detectar contenidos sin respaldo suficiente.
+
+    const unavailable = detectUnavailableTopic(text);
+
+    if (unavailable) {
+
+        addUserMessage(rawText);
+        handleMissingMaterial(unavailable);
+
+        return;
+    }
+
+    // Consultas exactas de la Ficha 02.
+
+    const faqIndex = FAQ.findIndex(
+        item => normalize(item.question) === text
+    );
+
+    if (faqIndex !== -1) {
+
+        answerFAQ(faqIndex, rawText);
+        return;
+    }
+
+    // Comandos de estudio.
+
+    if (/^(resumen|resumen general|quiero un resumen)$/.test(text)) {
+
+        showSummary();
+        return;
+    }
+
+    if (/^(resumelo|resume esto|resumeme este tema)$/.test(text)) {
+
+        summarizeTopic(currentTopic);
+        return;
+    }
+
+    if (/^(infografia|quiero una infografia|ver infografia)$/.test(text)) {
+
+        showInfographic();
+        return;
+    }
+
+    if (/^(compruebame|hazme una pregunta|ponme a prueba|pregunta de comprobacion|quiz|quiero practicar)$/.test(text)) {
+
+        startQuiz(currentTopic);
+        return;
+    }
+
+    if (/^(dame un ejemplo|ejemplo|quiero un ejemplo|otro ejemplo|ponme un ejemplo)$/.test(text)) {
+
+        requestExample(currentTopic);
+        return;
+    }
+
+    // Conversación básica.
+
+    if (/^(hola|buenos dias|buenas tardes|buenas noches|buen dia)$/.test(text)) {
+
+        addUserMessage(rawText);
+
+        reply(`
+            <h3>¡Hola, ${escapeHTML(student)}!</h3>
+
+            ${paragraph("Estoy aquí para ayudarte a repasar Inteligencia de Negocios. Elige un tema o escribe una pregunta sobre los conceptos disponibles.")}
+
+        `, currentTopic);
+
+        return;
+    }
+
+    if (/^(gracias|muchas gracias|ok|entendido|muy bien|perfecto)$/.test(text)) {
+
+        addUserMessage(rawText);
+
+        reply(`
+            ${paragraph(`Con gusto, ${student}. Puedes seguir repasando, practicar con una pregunta de comprobación o consultar el resumen de estudio.`)}
+
+        `, currentTopic);
+
+        return;
+    }
+
+    if (/^(adios|terminar|finalizar|hasta luego)$/.test(text)) {
+
+        finishSession(rawText);
+        return;
+    }
+
+    // Consultas típicas con variaciones sencillas.
+
+    if (
+        containsPhrase(text, "datos") &&
+        containsPhrase(text, "informacion") &&
+        (
+            containsPhrase(text, "diferencia") ||
+            containsPhrase(text, "diferencias")
+        )
+    ) {
+
+        answerFAQ(0, rawText);
+        return;
+    }
+
+    if (
+        containsPhrase(text, "para que sirve") &&
+        (
+            containsPhrase(text, "kpi") ||
+            containsPhrase(text, "indicador")
+        )
+    ) {
+
+        answerFAQ(1, rawText);
+        return;
+    }
+
+    if (
+        (
+            containsPhrase(text, "tablero") ||
+            containsPhrase(text, "dashboard")
+        ) &&
+        (
+            containsPhrase(text, "buen") ||
+            containsPhrase(text, "debe mostrar")
+        )
+    ) {
+
+        answerFAQ(2, rawText);
+        return;
+    }
+
+    // Identificación del concepto más cercano.
+
+    const match = identifyTopic(text);
+
+    if (!match.best) {
+
+        addUserMessage(rawText);
+        handleUnknownTopic();
+
+        return;
+    }
+
+    if (match.alternatives.length > 1) {
+
+        addUserMessage(rawText);
+        handleMultipleTopics(match.alternatives);
+
+        return;
+    }
+
+    // Si se solicita expresamente un ejemplo de un concepto.
+
+    if (
+        containsPhrase(text, "ejemplo") ||
+        containsPhrase(text, "ejemplos")
+    ) {
+
+        addUserMessage(rawText);
+        chooseTheme(match.best);
+
+        return;
+    }
+
+    // Si se solicita un resumen de un concepto determinado.
+
+    if (
+        containsPhrase(text, "resumen") ||
+        containsPhrase(text, "resume") ||
+        containsPhrase(text, "resumir")
+    ) {
+
+        addUserMessage(rawText);
+        markReviewed(match.best);
+
+        const topic = TOPICS[match.best];
+
+        reply(`
+            <h3>${escapeHTML(topic.title)}</h3>
+
+            ${paragraph(`${student}, aquí tienes la idea principal del concepto relacionado con tu pregunta.`)}
+
+            ${exampleHTML("Idea clave", topic.summary)}
+
+            ${sourceHTML(topic.source)}
+
+        `, match.best);
+
+        return;
+    }
+
+    // El resultado es una aproximación temática, no una respuesta
+    // generada por IA a partir de la pregunta concreta.
+
+    addUserMessage(rawText);
+    markReviewed(match.best);
+
+    const topic = TOPICS[match.best];
+
+    reply(`
+        <h3>${escapeHTML(topic.title)}</h3>
+
+        ${paragraph(`${student}, el tema más cercano que encontré a tu pregunta es ${topic.title.toLowerCase()}.`)}
+
+        ${paragraphs(topic.explanation)}
+
+        ${exampleHTML("Ejemplo aplicado a Administración", topic.example)}
+
+        ${sourceHTML(topic.source)}
+
+        <p class="reflect">${escapeHTML(topic.question)}</p>
+
+        <p style="font-size:11px;color:var(--muted)">
+            Si esta explicación no responde a tu pregunta específica,
+            prueba con los temas sugeridos o consulta a tu docente.
+        </p>
+
+    `, match.best);
+}
+
+/* ============================================================
+   CAMPO DE ESCRITURA
+   ============================================================ */
+
+$("messageInput").addEventListener("input", () => {
+
+    const field = $("messageInput");
+
+    field.style.height = "auto";
+
+    field.style.height =
+        Math.min(field.scrollHeight, 110) + "px";
+
+    updateControls();
+});
+
+$("messageForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    if (busy || finished) return;
+
+    const text = $("messageInput").value.trim();
+
+    if (!text) return;
+
+    $("messageInput").value = "";
+    $("messageInput").style.height = "auto";
+
+    routeQuestion(text);
+
+    updateControls();
+});
+
+$("messageInput").addEventListener("keydown", event => {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing
+    ) {
+
+        event.preventDefault();
+
+        if (!busy && !finished && $("messageInput").value.trim()) {
+
+            $("messageForm").requestSubmit();
+
+        }
+    }
+});
+
+/* ============================================================
+   CIERRE DE LA SESIÓN
+   ============================================================ */
+
+function finishSession(userText = "Finalizar conversación") {
+
+    if (busy || finished) return;
+
+    setMenu(false);
+
+    addUserMessage(userText);
+
+    const reviewedItems = Array.from(reviewed)
+        .map(id => `
+            <li>
+                ${icon("check")}
+                <span>${escapeHTML(TOPICS[id].title)}</span>
+            </li>
+        `).join("");
+
+    const progress = reviewed.size
+        ? `<ul class="review-list">${reviewedItems}</ul>`
+        : paragraph("En esta sesión todavía no has consultado ningún concepto.");
+
+    const remaining = Object.entries(TOPICS)
+        .filter(([id]) => !reviewed.has(id))
+        .map(([, item]) => item.short);
+
+    const recommendation = remaining.length
+        ? paragraph("Puedes continuar estudiando: " + remaining.join(", ") + ".")
+        : paragraph("Has consultado los cinco temas de estudio disponibles. Te recomiendo explicar cada uno con tus propias palabras y relacionarlo con una decisión administrativa.");
+
+    reply(`
+        <span class="eyebrow">Cierre de aprendizaje</span>
+
+        <h3 style="margin-top:10px">
+            Gracias por estudiar conmigo, ${escapeHTML(student)}.
+        </h3>
+
+        ${paragraph("Antes de terminar, revisemos lo que consultaste durante esta sesión.")}
+
+        <div class="closing-card">
+
+            <h4>Temas revisados</h4>
+
+            ${progress}
+
+        </div>
+
+        <div class="closing-card">
+
+            <h4>Comprobación de conceptos</h4>
+
+            <p>
+                <strong>${answeredCorrectly.size} de ${QUIZZES.length}</strong>
+                preguntas diferentes respondidas correctamente.
+            </p>
+
+            <p>
+                Intentos realizados:
+                <strong>${attempts}</strong>
+            </p>
+
+            <p style="font-size:11px;color:var(--muted)">
+                Este registro es únicamente orientativo.
+                No representa una calificación ni acredita
+                el logro del resultado de aprendizaje.
+            </p>
+
+        </div>
+
+        ${recommendation}
+
+        ${exampleHTML(
+            "Tu siguiente reto académico",
+            "Diseña un tablero de control para un caso empresarial real y formula tres recomendaciones administrativas sustentadas en tus indicadores. Realiza esta actividad por tu cuenta, siguiendo las indicaciones de tu docente."
+        )}
+
+        ${sourceHTML(SOURCES.goal)}
+
+        ${paragraph(`${student}, recuerda que el valor de la Inteligencia de Negocios no está solamente en visualizar datos, sino en utilizar la información para tomar decisiones justificadas.`)}
+
+        <p>
+            Puedes guardar esta conversación como PDF,
+            iniciar una nueva conversación o salir del tutor.
+        </p>
+
+    `, null, bubble => {
+
+        const actions = document.createElement("div");
+        actions.className = "actions no-print";
+
+        actions.append(
+
+            createButton(
+                "Nueva conversación",
+                "action-button",
+                () => startConversation(),
+                "plus"
+            ),
+
+            createButton(
+                "Salir del tutor",
+                "action-button",
+                logout,
+                "exit"
+            )
+
+        );
+
+        bubble.appendChild(actions);
+
+    }, false, () => {
+
+        finished = true;
+        updateControls();
+
+    });
+}
+
+$("finishButton").addEventListener("click", () => finishSession());
+
+function logout() {
+
+    cancelPendingReply();
+
+    student = "";
+    currentTopic = null;
+
+    reviewed.clear();
+    answeredCorrectly.clear();
+
+    attempts = 0;
+    quizCursor = 0;
+    finished = false;
+
+    chatInner.replaceChildren();
+
+    $("messageInput").value = "";
+    $("studentName").value = "";
+    $("greeting").textContent = "Hola";
+
+    $("loginButton").disabled = true;
+
+    cleanupPrint();
+    setMenu(false);
+
+    $("app").hidden = true;
+    $("loginScreen").hidden = false;
+
+    $("studentName").focus();
+}
+
+/* Evitar que una restauración desde la caché de navegación
+   conserve una sesión anterior en la interfaz. */
+
+window.addEventListener("pageshow", event => {
+
+    if (event.persisted) {
+        logout();
+    }
+});
+
+/* Limpiar datos de sesión cuando se abandona la página. */
+
+window.addEventListener("pagehide", () => {
+
+    cancelPendingReply();
+
+    student = "";
+    currentTopic = null;
+    reviewed.clear();
+    answeredCorrectly.clear();
+
+    chatInner.replaceChildren();
+
+    $("messageInput").value = "";
+    $("studentName").value = "";
+
+    cleanupPrint();
+});
+
+/* Ocultar el logo si el archivo aún no está disponible.
+   El tutor continúa funcionando normalmente. */
+
+document.querySelectorAll('img[src="logo.png"]')
+    .forEach(image => {
+
+        image.addEventListener("error", () => {
+            image.hidden = true;
+        });
+
+        if (image.complete && image.naturalWidth === 0) {
+            image.hidden = true;
+        }
+    });
+
+/* INICIALIZACIÓN */
+
+buildNavigation();
+updateControls();
+
+</script>
+
+</body>
+</html>
